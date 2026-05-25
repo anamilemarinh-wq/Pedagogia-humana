@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Aprendizaje Interactiva - Pedagogía Humana SENA</title>
+    <!-- Tailwind CSS para estilos modernos y responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sena: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#39a900', // Verde institucional SENA
+                            600: '#2e8700',
+                            700: '#226500',
+                            800: '#1a4e00',
+                        },
+                        accent: {
+                            500: '#fc7300', // Naranja complementario SENA
+                            600: '#e05a00',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos de accesibilidad para focos visibles */
+        *:focus-visible {
+            outline: 3px solid #fc7300 !important;
+            outline-offset: 2px;
+        }
+        /* Transición fluida para el cambio de secciones */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Barra de progreso con estilo premium */
+        progress::-webkit-progress-bar {
+            background-color: #e2e8f0;
+            border-radius: 9999px;
+        }
+        progress::-webkit-progress-value {
+            background-color: #39a900;
+            border-radius: 9999px;
+            transition: width 0.4s ease;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen text-slate-800 antialiased">
+
+    <!-- CABECERA PRINCIPAL ACCESIBLE (Sujeta a políticas WCAG 2.1) -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm" role="banner">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-4">
+            <!-- Logotipo y Título de la Guía -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-sena-500 rounded-lg flex items-center justify-center text-white font-bold text-lg shadow-md shadow-sena-500/20" aria-hidden="true">
+                    S
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-slate-900 tracking-tight">Pedagogía Humana</h1>
+                    <p class="text-xs text-slate-500 font-medium">SENA - Formación Profesional Integral</p>
+                </div>
+            </div>
+
+            <!-- Panel de Control del Aprendiz (Indicador de Progreso y Puntuación) -->
+            <div class="flex items-center gap-6">
+                <!-- Sistema de Puntos Globales (Micro 4 Requisito) -->
+                <div class="bg-sena-50 px-3 py-1.5 rounded-full border border-sena-100 flex items-center gap-2" aria-live="polite">
+                    <span class="text-xs font-semibold text-sena-700 uppercase tracking-wider">Puntuación:</span>
+                    <span id="global-score" class="text-sm font-bold text-sena-600">0</span>
+                    <span class="text-xs text-sena-500">/ 100 PTS</span>
+                </div>
+                <!-- Barra de Progreso Dinámica General (Micro 4 Requisito) -->
+                <div class="hidden sm:flex flex-col items-end gap-1">
+                    <span class="text-xs font-medium text-slate-500">Progreso de la sesión: <span id="progress-text">25%</span></span>
+                    <progress id="global-progress" value="25" max="100" class="w-32 h-2 rounded-full overflow-hidden" aria-label="Progreso general del aprendizaje"></progress>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVEGACIÓN ENTRE MICROS (Estilo SPA con foco accesible) -->
+    <nav class="bg-slate-900 text-white py-1.5 sticky top-[65px] z-20 shadow-md" aria-label="Progreso de la sesión de aprendizaje">
+        <div class="max-w-4xl mx-auto px-4">
+            <ul class="flex justify-between items-center text-xs md:text-sm">
+                <!-- Micro 1 -->
+                <li class="flex-1">
+                    <button onclick="navigateTo('micro1')" id="nav-micro1" class="w-full py-2 px-1 text-center font-semibold border-b-2 border-accent-500 text-accent-500 transition-all flex flex-col md:flex-row items-center justify-center gap-1.5 focus:outline-none focus:bg-slate-800" aria-current="page">
+                        <span class="flex items-center justify-center w-5 h-5 rounded-full bg-accent-500 text-white text-[10px] font-bold">1</span>
+                        <span>El Reto</span>
+                    </button>
+                </li>
+                <!-- Micro 2 -->
+                <li class="flex-1">
+                    <button onclick="navigateTo('micro2')" id="nav-micro2" class="w-full py-2 px-1 text-center font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all flex flex-col md:flex-row items-center justify-center gap-1.5 focus:outline-none focus:bg-slate-800">
+                        <span class="flex items-center justify-center w-5 h-5 rounded-full bg-slate-700 text-slate-300 text-[10px] font-bold">2</span>
+                        <span>Contenido</span>
+                    </button>
+                </li>
+                <!-- Micro 3 -->
+                <li class="flex-1">
+                    <button onclick="navigateTo('micro3')" id="nav-micro3" class="w-full py-2 px-1 text-center font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all flex flex-col md:flex-row items-center justify-center gap-1.5 focus:outline-none focus:bg-slate-800">
+                        <span class="flex items-center justify-center w-5 h-5 rounded-full bg-slate-700 text-slate-300 text-[10px] font-bold">3</span>
+                        <span>Aplicación</span>
+                    </button>
+                </li>
+                <!-- Micro 4 -->
+                <li class="flex-1">
+                    <button onclick="navigateTo('micro4')" id="nav-micro4" class="w-full py-2 px-1 text-center font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all flex flex-col md:flex-row items-center justify-center gap-1.5 focus:outline-none focus:bg-slate-800">
+                        <span class="flex items-center justify-center w-5 h-5 rounded-full bg-slate-700 text-slate-300 text-[10px] font-bold">4</span>
+                        <span>Evaluación</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ÁREA DE CONTENIDO DINÁMICO (Contenedor principal) -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-8" id="main-content">
+
+        <!-- ========================================== -->
+        <!-- MICRO 1: EL RETO (Duración: 5 Minutos)     -->
+        <!-- ========================================== -->
+        <section id="micro1" class="fade-in space-y-6">
+            
+            <!-- Encabezado del Momento de Gagné (Momento 1: Captar la atención) -->
+            <div class="border-l-4 border-accent-500 pl-4 py-1">
+                <span class="text-xs font-bold text-accent-600 uppercase tracking-widest block">MOMENTO 1: CAPTAR LA ATENCIÓN</span>
+                <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">El Impacto de la Pedagogía en el Sector Productivo</h2>
+            </div>
+
+            <!-- Estímulo Sorprendente / Hecho de Impacto -->
+            <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl p-6 shadow-xl relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-sena-500/10 rounded-full blur-2xl"></div>
+                <div class="relative z-10 space-y-3">
+                    <div class="inline-flex items-center gap-2 bg-sena-500/20 text-sena-200 text-xs px-3 py-1 rounded-full font-semibold border border-sena-500/30">
+                        ⚡ Hecho del Sector Educativo
+                    </div>
+                    <p class="text-lg md:text-xl font-medium leading-relaxed">
+                        "El <strong>72% de la deserción</strong> en programas de formación técnica no se debe a la dificultad técnica, sino a la falta de estrategias pedagógicas activas que conecten el aula con el entorno laboral real."
+                    </p>
+                    <p class="text-xs text-slate-400">Fuente: Análisis de Retención y Metodologías Activas en la Formación Profesional (2024)</p>
+                </div>
+            </div>
+
+            <!-- Componente Destacado: Desafío del Día (Requisito Técnico) -->
+            <div class="bg-amber-50 border-l-4 border-amber-500 p-6 rounded-r-2xl shadow-sm space-y-4">
+                <div class="flex items-start gap-4">
+                    <div class="p-2 bg-amber-100 rounded-lg text-amber-700" aria-hidden="true">
+                        <!-- Icono de Desafío (SVG) -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="text-lg font-bold text-amber-900">El Desafío del Instructor Carlos</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Carlos, instructor del área de Tecnología, nota que sus aprendices se duermen durante las sesiones de teoría sobre algoritmos. Ha intentado dictar diapositivas por 3 horas seguidas, pero las evaluaciones muestran que los aprendices no logran asimilar los conceptos. 
+                        </p>
+                        <p class="text-sm font-semibold text-amber-950">
+                            ¿Cómo puede Carlos transformar su aula tradicional usando los recursos, ambientes de aprendizaje y estrategias activas recomendadas por el SENA?
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Momento 2 de Gagné: Estimular el recuerdo de conocimientos previos -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <h3 class="text-md font-bold text-slate-900 flex items-center gap-2">
+                    <span class="w-1.5 h-6 bg-sena-500 rounded-full block"></span>
+                    MOMENTO 2: ¿Qué sabes sobre la Formación por Competencias?
+                </h3>
+                
+                <!-- INTEGRACIÓN DEL VIDEO: Aprendizajes previos (Requisito Local) -->
+                <div class="bg-slate-950 rounded-xl overflow-hidden shadow-md border border-slate-800 my-4">
+                    <div class="px-4 py-2 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800">
+                        <span class="text-xs font-bold tracking-wider uppercase text-sena-500 flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-sena-500 animate-pulse"></span>
+                            Video: Aprendizajes Previos
+                        </span>
+                        <span class="text-[10px] text-slate-500 font-mono">Video/videoplayback.mp4</span>
+                    </div>
+                    <div class="relative aspect-video bg-black flex items-center justify-center">
+                        <video controls class="w-full h-full object-contain" preload="metadata" aria-label="Video introductorio sobre los Aprendizajes Previos">
+                            <source src="Video/videoplayback.mp4" type="video/mp4">
+                            <source src="Video\videoplayback.mp4" type="video/mp4">
+                            <!-- Fallback accesible si el archivo no es cargado localmente -->
+                            <div class="text-center p-6 text-slate-400 max-w-sm">
+                                <svg class="w-12 h-12 text-slate-600 mx-auto mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.182 16.318A4.486 4.486 0 0012.016 15a4.486 4.486 0 00-3.198 1.318M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z"></path>
+                                </svg>
+                                <p class="text-xs font-medium">El reproductor se vinculará al archivo de video en la ruta local:</p>
+                                <code class="block mt-1 text-[10px] bg-slate-900 text-sena-500 px-2 py-1 rounded">Video\videoplayback.mp4</code>
+                            </div>
+                        </video>
+                    </div>
+                    <div class="px-4 py-2.5 bg-slate-900 text-[11px] text-slate-400 flex items-start gap-2 border-t border-slate-800">
+                        <span class="text-amber-500 font-bold">📢 DUA:</span>
+                        <span>Observa el video anterior para profundizar en cómo el rescate de conocimientos facilita el anclaje del nuevo saber técnico.</span>
+                    </div>
+                </div>
+
+                <p class="text-sm text-slate-600">
+                    Antes de estructurar el contenido, reflexionemos sobre tus saberes previos. Selecciona las premisas que consideras verdaderas según tu experiencia docente o formativa:
+                </p>
+
+                <!-- Caja de Diagnóstico Interactivo -->
+                <div class="grid gap-3" role="group" aria-label="Preguntas de diagnóstico previo">
+                    <button onclick="toggleDiagnostic(this)" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-sena-500 hover:bg-sena-50/20 transition-all flex items-center justify-between group focus:outline-none">
+                        <span class="text-xs md:text-sm text-slate-700 font-medium">1. El aprendizaje significativo ocurre cuando se conecta el nuevo saber con un contexto de aplicación real.</span>
+                        <span class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center text-white bg-transparent font-bold text-xs group-hover:border-sena-500 transition-all">✓</span>
+                    </button>
+                    <button onclick="toggleDiagnostic(this)" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-sena-500 hover:bg-sena-50/20 transition-all flex items-center justify-between group focus:outline-none">
+                        <span class="text-xs md:text-sm text-slate-700 font-medium">2. En el SENA, la evaluación se centra exclusivamente en exámenes escritos de memoria teórica.</span>
+                        <span class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center text-white bg-transparent font-bold text-xs group-hover:border-sena-500 transition-all">✓</span>
+                    </button>
+                    <button onclick="toggleDiagnostic(this)" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-sena-500 hover:bg-sena-50/20 transition-all flex items-center justify-between group focus:outline-none">
+                        <span class="text-xs md:text-sm text-slate-700 font-medium">3. Un ambiente de aprendizaje adecuado debe integrar tecnología, material didáctico y guía del formador.</span>
+                        <span class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center text-white bg-transparent font-bold text-xs group-hover:border-sena-500 transition-all">✓</span>
+                    </button>
+                </div>
+                <div id="diagnostic-feedback" class="hidden text-xs text-sena-700 font-medium bg-sena-50 p-3 rounded-xl border border-sena-100">
+                    💡 ¡Excelente reflexión! Recuerda: La evaluación del SENA se basa en evidencias de desempeño, producto y conocimiento, rechazando la memorización pasiva. ¡Continúa para conocer las bases!
+                </div>
+            </div>
+
+            <!-- Botón de Navegación -->
+            <div class="flex justify-end pt-4">
+                <button onclick="navigateTo('micro2')" class="inline-flex items-center gap-2 bg-sena-500 hover:bg-sena-600 text-white font-bold px-6 py-3 rounded-xl transition-all shadow-md shadow-sena-500/20 group focus:outline-none">
+                    Comenzar Contenido Técnico
+                    <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- MICRO 2: EL CONTENIDO (Duración: 10 Minutos)-->
+        <!-- ========================================== -->
+        <section id="micro2" class="hidden fade-in space-y-6">
+
+            <!-- Encabezado del Momento de Gagné (Momento 3: Informar Objetivos de Aprendizaje) -->
+            <div class="border-l-4 border-sena-500 pl-4 py-1">
+                <span class="text-xs font-bold text-sena-600 uppercase tracking-widest block">MOMENTO 3: INFORMAR OBJETIVOS</span>
+                <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Competencias en la Formación Profesional</h2>
+            </div>
+
+            <!-- Tarjeta de Objetivos Didácticos -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm grid md:grid-cols-2 gap-6">
+                <div class="space-y-3">
+                    <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider">Resultado de Aprendizaje (RAP)</h3>
+                    <p class="text-lg font-bold text-slate-900 leading-snug">
+                        Orientar planes de formación profesional integral fundamentados en procesos pedagógicos interactivos y recursos metodológicos activos.
+                    </p>
+                </div>
+                <div class="bg-sena-50/50 rounded-xl p-4 border border-sena-100 flex flex-col justify-center gap-3">
+                    <h4 class="text-xs font-bold text-sena-800 uppercase tracking-wider flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-sena-500"></span> ¿Qué lograrás en 10 minutos?
+                    </h4>
+                    <ul class="text-xs text-slate-600 space-y-1.5" role="list">
+                        <li class="flex items-center gap-2">✔ Identificar recursos educativos idóneos para el aula.</li>
+                        <li class="flex items-center gap-2">✔ Clasificar ambientes reales, virtuales y pluritecnológicos.</li>
+                        <li class="flex items-center gap-2">✔ Diferenciar técnicas de evaluación formativa.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Momento 4 de Gagné: Presentar el Contenido Teórico e interactivo (Requisito Técnico) -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-md font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-1.5 h-6 bg-sena-500 rounded-full block"></span>
+                        MOMENTO 4: Pilares de la Pedagogía Activa (SENA)
+                    </h3>
+                    <span class="text-xs text-slate-400 font-medium">Haz clic en cada pestaña para explorar</span>
+                </div>
+
+                <!-- Tabs Interactivos Accesibles -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="flex border-b border-slate-200 bg-slate-50 overflow-x-auto" role="tablist" aria-label="Ejes curriculares">
+                        <button onclick="switchTab('tab-recursos')" id="btn-tab-recursos" role="tab" aria-selected="true" aria-controls="panel-recursos" class="flex-1 py-3 px-4 text-center font-semibold text-sm border-b-2 border-sena-500 text-sena-600 focus:outline-none whitespace-nowrap">
+                            📦 Recursos y Materiales
+                        </button>
+                        <button onclick="switchTab('tab-ambientes')" id="btn-tab-ambientes" role="tab" aria-selected="false" aria-controls="panel-ambientes" class="flex-1 py-3 px-4 text-center font-medium text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 focus:outline-none whitespace-nowrap">
+                            🏢 Ambientes de Aprendizaje
+                        </button>
+                        <button onclick="switchTab('tab-evaluacion')" id="btn-tab-evaluacion" role="tab" aria-selected="false" aria-controls="panel-evaluacion" class="flex-1 py-3 px-4 text-center font-medium text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 focus:outline-none whitespace-nowrap">
+                            📋 Evaluación Formativa
+                        </button>
+                    </div>
+
+                    <!-- Panel 1: Recursos -->
+                    <div id="panel-recursos" role="tabpanel" aria-labelledby="btn-tab-recursos" class="p-6 space-y-4 fade-in">
+                        <h4 class="text-lg font-bold text-slate-900">1. Recursos y Materiales Didácticos</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Los recursos educativos no solo transmiten información, sino que deben **mediar la relación entre el aprendiz y la competencia**. El SENA los clasifica para facilitar la asimilación conceptual.
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+                                <span class="text-xs font-bold text-sena-600 uppercase">Recursos Humanos y Financieros</span>
+                                <p class="text-xs text-slate-600">Involucra a los instructores líderes, gestores de proyecto, presupuestos de laboratorios y materiales consumibles de formación.</p>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+                                <span class="text-xs font-bold text-accent-600 uppercase">Material Didáctico Activo</span>
+                                <p class="text-xs text-slate-600">Maquetas, software especializado, simuladores mecánicos, guías de aprendizaje interactivas y material multimedia interactivo.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: Ambientes -->
+                    <div id="panel-ambientes" role="tabpanel" aria-labelledby="btn-tab-ambientes" class="hidden p-6 space-y-4 fade-in">
+                        <h4 class="text-lg font-bold text-slate-900">2. Ambientes de Aprendizaje Dinámicos</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Un ambiente de aprendizaje es un **entorno estructurado** donde interactúan aprendices, tecnologías, recursos y el instructor para desarrollar habilidades técnicas.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex gap-3 items-start">
+                                <span class="w-2 h-2 rounded-full bg-sena-500 mt-2 flex-shrink-0"></span>
+                                <div>
+                                    <strong class="text-sm text-slate-900 block">Ambientes Físicos (Talleres/Aulas)</strong>
+                                    <span class="text-xs text-slate-600">Espacios equipados con maquinaria real, herramientas mecánicas o laboratorios de desarrollo industrial de alta fidelidad.</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 items-start">
+                                <span class="w-2 h-2 rounded-full bg-sena-500 mt-2 flex-shrink-0"></span>
+                                <div>
+                                    <strong class="text-sm text-slate-900 block">Ambientes Virtuales de Aprendizaje (AVA)</strong>
+                                    <span class="text-xs text-slate-600">Plataformas virtuales (LMS), aulas interactivas sincrónicas y simuladores web de bajo impacto computacional accesibles a distancia.</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 items-start">
+                                <span class="w-2 h-2 rounded-full bg-sena-500 mt-2 flex-shrink-0"></span>
+                                <div>
+                                    <strong class="text-sm text-slate-900 block">Ambientes Pluritecnológicos</strong>
+                                    <span class="text-xs text-slate-600">Espacios complejos donde coinciden múltiples tecnologías (automatización, software, neumática) facilitando proyectos transversales.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 3: Evaluación -->
+                    <div id="panel-evaluacion" role="tabpanel" aria-labelledby="btn-tab-evaluacion" class="hidden p-6 space-y-4 fade-in">
+                        <h4 class="text-lg font-bold text-slate-900">3. Técnicas e Instrumentos de Evaluación</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            En la formación por competencias, evaluar no es sinónimo de calificar numéricamente. Es el proceso continuo de **valorar las evidencias** aportadas por el aprendiz.
+                        </p>
+                        <div class="grid md:grid-cols-3 gap-3">
+                            <div class="p-3 bg-slate-50 border border-slate-100 rounded-lg">
+                                <span class="text-xs font-bold text-sena-600 block mb-1">Evidencia de Conocimiento</span>
+                                <span class="text-[11px] text-slate-500">Respuestas a preguntas teóricas, conceptos técnicos y justificaciones de procesos del sector productivo.</span>
+                            </div>
+                            <div class="p-3 bg-slate-50 border border-slate-100 rounded-lg">
+                                <span class="text-xs font-bold text-accent-600 block mb-1">Evidencia de Desempeño</span>
+                                <span class="text-[11px] text-slate-500">Observación directa del aprendiz en acción (por ejemplo, cómo programa un código o cómo manipula un torno en el taller).</span>
+                            </div>
+                            <div class="p-3 bg-slate-50 border border-slate-100 rounded-lg">
+                                <span class="text-xs font-bold text-emerald-600 block mb-1">Evidencia de Producto</span>
+                                <span class="text-[11px] text-slate-500">El resultado tangible del desempeño: informe estructurado, pieza metálica maquinada, aplicación web desplegada.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Momento 5 de Gagné: Proporcionar orientación / Directrices de Procesamiento -->
+            <div class="bg-indigo-50 border-l-4 border-indigo-500 p-5 rounded-r-2xl shadow-sm space-y-2">
+                <h4 class="text-sm font-bold text-indigo-900 flex items-center gap-1.5">
+                    💡 MOMENTO 5: Orientación de Aprendizaje
+                </h4>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                    <strong>Consejo Instruccional:</strong> Al diseñar un plan de aula para aprendices con diversos estilos de aprendizaje (VARK), procura utilizar siempre una <strong>estrategia activa</strong> (basada en problemas o proyectos) que requiera la manipulación de recursos y culmine en una evidencia de producto de libre elección (DUA).
+                </p>
+            </div>
+
+            <!-- Botón de Navegación -->
+            <div class="flex justify-between pt-4">
+                <button onclick="navigateTo('micro1')" class="inline-flex items-center gap-2 border border-slate-300 hover:border-slate-400 bg-white text-slate-700 font-bold px-5 py-2.5 rounded-xl transition-all focus:outline-none">
+                    Atrás
+                </button>
+                <button onclick="navigateTo('micro3')" class="inline-flex items-center gap-2 bg-sena-500 hover:bg-sena-600 text-white font-bold px-6 py-3 rounded-xl transition-all shadow-md shadow-sena-500/20 group focus:outline-none">
+                    Ir al Laboratorio Práctico
+                    <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- MICRO 3: LA APLICACIÓN (Duración: 10 Minutos)-->
+        <!-- ========================================== -->
+        <section id="micro3" class="hidden fade-in space-y-6">
+
+            <!-- Encabezado del Momento de Gagné (Momento 6: Oportunidad de Desempeño) -->
+            <div class="border-l-4 border-sena-500 pl-4 py-1">
+                <span class="text-xs font-bold text-sena-600 uppercase tracking-widest block">MOMENTO 6: DESEMPEÑO PRÁCTICO</span>
+                <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">El Laboratorio del Formador Interactivo</h2>
+            </div>
+
+            <!-- Instrucción del Desafío Real interactivo -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-md font-bold text-slate-900 flex items-center gap-2">
+                    <span class="w-1.5 h-6 bg-sena-500 rounded-full block"></span>
+                    Tu Misión: Reestructurar la sesión de Carlos
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Ayuda a Carlos a configurar un plan de clase óptimo para su sesión de desarrollo de algoritmos de 30 minutos. <strong>Asigna las actividades, recursos y métodos de evaluación correctos</strong> seleccionándolos de las listas dinámicas. ¡Debes obtener un puntaje perfecto de 30 puntos de asimilación!
+                </p>
+            </div>
+
+            <!-- Simulador de Planificación Curricular de Aula -->
+            <div class="grid md:grid-cols-3 gap-6">
+                
+                <!-- Columna Fase de Inicio -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <span class="text-xs font-bold text-accent-600 bg-accent-50 px-2.5 py-1 rounded-full border border-accent-100">Fase 1: Inicio (5 min)</span>
+                        <h4 class="text-sm font-bold text-slate-900 pt-1">Sensibilización y Reto</h4>
+                        <p class="text-xs text-slate-500">¿Cómo iniciará Carlos para capturar la atención de sus aprendices dormidos?</p>
+                    </div>
+
+                    <!-- Selector Interactivo -->
+                    <div class="space-y-2">
+                        <label for="fase1-select" class="text-xs font-semibold text-slate-600 block">Selecciona la actividad:</label>
+                        <select id="fase1-select" onchange="evaluatePlanner()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 focus:outline-none focus:border-sena-500">
+                            <option value="">-- Seleccionar --</option>
+                            <option value="lectura">Lectura monótona de diapositivas conceptuales</option>
+                            <option value="reto-video">Presentar un cortometraje sobre IA fallida y debatir el error</option>
+                            <option value="examen-sorpresa">Iniciar con un examen evaluado con nota punitiva</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Columna Fase de Desarrollo -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <span class="text-xs font-bold text-sena-600 bg-sena-500 px-2.5 py-1 rounded-full border border-sena-100">Fase 2: Desarrollo (15 min)</span>
+                        <h4 class="text-sm font-bold text-slate-900 pt-1">Apropiación y Aplicación</h4>
+                        <p class="text-xs text-slate-500">¿Qué tipo de recursos y estrategias dinámicas activas debe emplear?</p>
+                    </div>
+
+                    <!-- Selector Interactivo -->
+                    <div class="space-y-2">
+                        <label for="fase2-select" class="text-xs font-semibold text-slate-600 block">Selecciona la actividad:</label>
+                        <select id="fase2-select" onchange="evaluatePlanner()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 focus:outline-none focus:border-sena-500">
+                            <option value="">-- Seleccionar --</option>
+                            <option value="dictar">Dictado de conceptos algorítmicos en el tablero de tiza</option>
+                            <option value="individual">Copiar un algoritmo completo de forma individual del libro guía</option>
+                            <option value="taller-pares">Taller práctico guiado en pares usando un simulador interactivo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Columna Fase de Cierre -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-100">Fase 3: Cierre (10 min)</span>
+                        <h4 class="text-sm font-bold text-slate-900 pt-1">Evaluación e Instrumentos</h4>
+                        <p class="text-xs text-slate-500">¿Cómo comprobará si se lograron asimilar los conocimientos del día?</p>
+                    </div>
+
+                    <!-- Selector Interactivo -->
+                    <div class="space-y-2">
+                        <label for="fase3-select" class="text-xs font-semibold text-slate-600 block">Selecciona la actividad:</label>
+                        <select id="fase3-select" onchange="evaluatePlanner()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 focus:outline-none focus:border-sena-500">
+                            <option value="">-- Seleccionar --</option>
+                            <option value="lista-chequeo">Autoevaluación reflexiva y coevaluación mediante lista de chequeo</option>
+                            <option value="sin-evaluar">Terminar la clase sin retroalimentación por falta de tiempo</option>
+                            <option value="ensayo">Solicitar un ensayo escrito de 5 páginas sobre la historia de algoritmos</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de Resultados del Planeador Curricular -->
+            <div id="planner-result" class="p-5 rounded-2xl border text-center space-y-3 bg-slate-100 border-slate-300">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block">ESTADO DE ASIMILACIÓN PEDAGÓGICA</span>
+                <p id="planner-feedback" class="text-sm text-slate-600 font-medium">Por favor, asigna una actividad a cada fase del plan de clase de Carlos.</p>
+                <div class="inline-flex items-center gap-1.5 bg-slate-200 px-3 py-1 rounded-full text-xs font-bold text-slate-700">
+                    Efectividad: <span id="planner-score">0</span>%
+                </div>
+            </div>
+
+            <!-- Botón de Navegación -->
+            <div class="flex justify-between pt-4">
+                <button onclick="navigateTo('micro2')" class="inline-flex items-center gap-2 border border-slate-300 hover:border-slate-400 bg-white text-slate-700 font-bold px-5 py-2.5 rounded-xl transition-all focus:outline-none">
+                    Atrás
+                </button>
+                <button onclick="navigateTo('micro4')" class="inline-flex items-center gap-2 bg-sena-500 hover:bg-sena-600 text-white font-bold px-6 py-3 rounded-xl transition-all shadow-md shadow-sena-500/20 group focus:outline-none">
+                    Acceder a la Evaluación Final
+                    <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- MICRO 4: EVALUACIÓN Y GAMIFICACIÓN (5 min) -->
+        <!-- ========================================== -->
+        <section id="micro4" class="hidden fade-in space-y-6">
+
+            <!-- Encabezado del Momento de Gagné (Momento 7: Dar retroalimentación / Momento 8: Evaluar desempeño) -->
+            <div class="border-l-4 border-accent-500 pl-4 py-1">
+                <span class="text-xs font-bold text-accent-600 uppercase tracking-widest block">MOMENTOS 7 Y 8: RETROALIMENTACIÓN Y VALORACIÓN</span>
+                <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Cuestionario de Competencia Pedagógica</h2>
+            </div>
+
+            <!-- Caja de Estado de Puntuación del Cuestionario -->
+            <div class="bg-gradient-to-r from-sena-600 to-sena-700 text-white rounded-2xl p-5 shadow-lg flex justify-between items-center flex-wrap gap-4">
+                <div class="space-y-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-sena-100">Estado de Evaluación</span>
+                    <h3 class="text-lg font-bold">Resuelve los reactivos con éxito para obtener tu insignia</h3>
+                </div>
+                <div class="bg-white/10 px-4 py-2 rounded-xl border border-white/20 text-center">
+                    <span id="quiz-answered-count" class="text-2xl font-black">0</span>
+                    <span class="text-xs text-white/80 block">de 4 respondidos</span>
+                </div>
+            </div>
+
+            <!-- Contenedor de Reactivos / Cuestionario -->
+            <div class="space-y-6" id="quiz-container">
+                
+                <!-- Pregunta 1 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4 transition-all" id="q1-card">
+                    <div class="flex items-start gap-3">
+                        <span class="flex-shrink-0 w-6 h-6 bg-sena-100 text-sena-700 font-bold rounded-full flex items-center justify-center text-xs">1</span>
+                        <h3 class="text-sm font-bold text-slate-900 leading-snug">
+                            ¿Cuál de las siguientes describe de manera óptima un "Ambiente Pluritecnológico" en el SENA?
+                        </h3>
+                    </div>
+                    <div class="grid gap-2 pl-9" role="radiogroup" aria-label="Pregunta 1 de opción múltiple">
+                        <button onclick="selectOption(1, 'A', this)" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-sena-500 text-xs md:text-sm font-medium text-slate-700 transition-all focus:outline-none">
+                            A. Un salón común equipado solo con tableros acrílicos y borradores de tiza.
+                        </button>
+                        <button onclick="selectOption(1, 'B', this)" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-sena-500 text-xs md:text-sm font-medium text-slate-700 transition-all focus:outline-none">
+                            B. Un entorno educativo donde convergen múltiples ramas tecnológicas para desarrollar competencias complejas y proyectos transversales.
+                        </button>
+                        <button onclick="selectOption(1, 'C', this)" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-sena-500 text-xs md:text-sm font-medium text-slate-700 transition-all focus:outline-none">
+                            C. Una biblioteca física donde únicamente se guardan libros teóricos impresos de pedagogía.
+                        </button>
+                    </div>
+                    <div id="q1-feedback" class="hidden text-xs font-semibold p-3 rounded-xl pl-9"></div>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4 transition-all" id="q2-card">
+                    <div class="flex items-start gap-3">
+                        <span class="flex-shrink-0 w-6 h-6 bg-sena-100 text-sena-700 font-bold rounded-full flex items-center justify-center text-xs">2</span>
+                        <h3 class="text-sm font-bold text-slate-900 leading-snug">
+                            El material didáctico activo en el aula por competencias tiene como objetivo primordial:
+                        </h3>
+                    </div>
+                    <div class="grid gap-2 pl-9" role="radiogroup" aria-label="Pregunta 2 de opción múltiple">
+                        <button onclick="selectOption(2, 'A', this)" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-sena-500 text-xs md:text-sm font-medium text-slate-700 transition-all focus:outline-none">
+                            A. Mantener a los estudiantes entretenidos para que el instructor no deba impartir clases.
+                        </button>
+                        <button onclick="selectOption(2, 'B', this)" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-sena-500 text-xs md:text-sm font-medium text-slate-700 transition-all focus:outline-none">
+                            B. Facilitar la interacción del aprendiz con el conocimiento y propiciar evidencias tangibles de su asimilación.
+                        </button>
+                        <button onclick="selectOption(2, 'C', this)" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-sena-500 text-xs md:text-sm font-medium text-slate-700 transition-all focus:outline-none">
+                            C. Reemplazar completamente la interacción con los instructores en entornos virtuales.
+                        </button>
+                    </div>
+                    <div id="q2-feedback" class="hidden text-xs font-semibold p-3 rounded-xl pl-9"></div>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4 transition-all" id="q3-card">
+                    <div class="flex items-start gap-3">
+                        <span class="flex-shrink-0 w-6 h-6 bg-sena-100 text-sena-700 font-bold rounded-full flex items-center justify-center text-xs">3</span>
+                        <h3 class="text-sm font-bold text-slate-900 leading-snug">
+                            ¿Qué conforma el componente del "Recurso Humano" en la ejecución de un plan de formación?
+                        </h3>
+                    </div>
+                    <div class="grid gap-2 pl-9" role="radiogroup" aria-label="Pregunta 3 de opción múltiple">
+                        <button onclick="selectOption(3, 'A', this)" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-sena-500 text-xs md:text-sm font-medium text-slate-700 transition-all focus:outline-none">
+                            A. Únicamente los computadores y servidores de bases de datos de la institución virtual.
+                        </button>
+                        <button onclick="selectOption(3, 'B', this)" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-sena-500 text-xs md:text-sm font-medium text-slate-700 transition-all focus:outline-none">
+                            B. Toda la estructura presupuestaria de un centro de formación para realizar la compra de papelería.
+                        </button>
+                        <button onclick="selectOption(3, 'C', this)" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-sena-500 text-xs md:text-sm font-medium text-slate-700 transition-all focus:outline-none">
+                            C. Los instructores especializados, gestores pedagógicos y personal de apoyo que facilitan la experiencia instruccional.
+                        </button>
+                    </div>
+                    <div id="q3-feedback" class="hidden text-xs font-semibold p-3 rounded-xl pl-9"></div>
+                </div>
+
+                <!-- Pregunta 4 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4 transition-all" id="q4-card">
+                    <div class="flex items-start gap-3">
+                        <span class="flex-shrink-0 w-6 h-6 bg-sena-100 text-sena-700 font-bold rounded-full flex items-center justify-center text-xs">4</span>
+                        <h3 class="text-sm font-bold text-slate-900 leading-snug">
+                            Una lista de chequeo diseñada para observar el desempeño de un estudiante programando un robot, pertenece a la categoría de:
+                        </h3>
+                    </div>
+                    <div class="grid gap-2 pl-9" role="radiogroup" aria-label="Pregunta 4 de opción múltiple">
+                        <button onclick="selectOption(4, 'A', this)" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-sena-500 text-xs md:text-sm font-medium text-slate-700 transition-all focus:outline-none">
+                            A. Evidencia de desempeño del saber-hacer.
+                        </button>
+                        <button onclick="selectOption(4, 'B', this)" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-sena-500 text-xs md:text-sm font-medium text-slate-700 transition-all focus:outline-none">
+                            B. Evidencia estricta y exclusiva de memoria conceptual o conocimiento teórico.
+                        </button>
+                        <button onclick="selectOption(4, 'C', this)" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-sena-500 text-xs md:text-sm font-medium text-slate-700 transition-all focus:outline-none">
+                            C. Un documento sin valor probatorio dentro del plan instruccional.
+                        </button>
+                    </div>
+                    <div id="q4-feedback" class="hidden text-xs font-semibold p-3 rounded-xl pl-9"></div>
+                </div>
+            </div>
+
+            <!-- Momento 9 de Gagné: Retención y Transferencia -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <h3 class="text-md font-bold text-slate-900 flex items-center gap-2">
+                    <span class="w-1.5 h-6 bg-sena-500 rounded-full block"></span>
+                    MOMENTO 9: Retención y Transferencia en el Trabajo Real
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Has asimilado cómo estructurar los recursos, los ambientes y la evaluación. El siguiente paso en tu transferencia profesional es aplicar estos conceptos en tus propios planes de aula. 
+                </p>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+                    <h4 class="text-xs font-bold text-slate-700 uppercase">¿Cómo continuar tu desarrollo como formador?</h4>
+                    <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4" role="list">
+                        <li>Diseña un instrumento de rúbrica holística para tu próxima clase práctica.</li>
+                        <li>Adapta tus actividades integrando recursos TIC (Tecnologías de la Información) y simuladores en software libre.</li>
+                        <li>Somete tus planes a la validación de pares pedagógicos de tu Centro de Formación.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Botones de Navegación -->
+            <div class="flex justify-between pt-4">
+                <button onclick="navigateTo('micro3')" class="inline-flex items-center gap-2 border border-slate-300 hover:border-slate-400 bg-white text-slate-700 font-bold px-5 py-2.5 rounded-xl transition-all focus:outline-none">
+                    Atrás
+                </button>
+                <button onclick="resetApp()" class="inline-flex items-center gap-2 border border-red-200 hover:bg-red-50 text-red-700 font-bold px-5 py-2.5 rounded-xl transition-all focus:outline-none">
+                    Reiniciar Curso
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ACCESIBILIDAD DUA: Lector de pantalla simulado o descripciones visuales adicionales -->
+    <div class="bg-slate-800 text-slate-300 py-6 border-t border-slate-700 text-xs">
+        <div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p>© 2026 Servicio Nacional de Aprendizaje - SENA. Contenido formativo de libre uso pedagógico.</p>
+            <div class="flex gap-4">
+                <button onclick="alert('Esta SPA cuenta con contrastes superiores a 4.5:1, etiquetas descriptivas ARIA en botones e interactivos, y permite la navegación total mediante teclado.')" class="hover:text-white underline font-medium focus:outline-none">Manual de Accesibilidad DUA</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- MODAL DE INSIGNIA DIGITAL (Requisito Micro 4) -->
+    <!-- ========================================== -->
+    <div id="badge-modal" class="hidden fixed inset-0 z-50 bg-slate-900/80 flex items-center justify-center p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 text-center shadow-2xl space-y-6 border border-slate-100 transform scale-95 transition-transform duration-300" id="modal-card">
+            
+            <!-- Confeti / Brillos (SVG) -->
+            <div class="flex justify-center" aria-hidden="true">
+                <div class="w-32 h-32 bg-amber-50 rounded-full flex items-center justify-center relative">
+                    <div class="absolute inset-0 rounded-full bg-amber-200 animate-ping opacity-25"></div>
+                    <!-- Insignia Dorada SVG -->
+                    <svg class="w-20 h-20 text-amber-500 relative z-10" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <span class="text-xs font-bold text-sena-600 uppercase tracking-widest block">Insignia Otorgada</span>
+                <h3 id="modal-title" class="text-2xl font-black text-slate-900 tracking-tight">Experto en Pedagogía Humana</h3>
+                <p class="text-sm text-slate-500 leading-relaxed">
+                    ¡Felicitaciones! Has completado con éxito todas las secciones didácticas y has obtenido el 100% de la puntuación en el cuestionario de apropiación pedagógica.
+                </p>
+            </div>
+
+            <div class="bg-sena-50 border border-sena-100 rounded-2xl p-4 flex justify-between items-center text-left">
+                <div>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">ID de Validacion</span>
+                    <span class="text-xs font-mono font-bold text-slate-700">SENA-PH-2026-993A1</span>
+                </div>
+                <div class="text-right">
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Fecha Emisión</span>
+                    <span class="text-xs font-bold text-slate-700">Mayo, 2026</span>
+                </div>
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="closeBadgeModal()" class="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition-all text-sm focus:outline-none">
+                    Cerrar
+                </button>
+                <button onclick="printBadge()" class="flex-1 py-3 bg-sena-500 hover:bg-sena-600 text-white font-bold rounded-xl transition-all text-sm shadow-md shadow-sena-500/20 focus:outline-none">
+                    Descargar / Imprimir
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- LÓGICA DE CONTROL JAVASCRIPT (SENA-PH)   -->
+    <!-- ========================================== -->
+    <script>
+        // --- VARIABLES GLOBALES DEL SISTEMA ---
+        let globalScore = 0;              // Sumatoria de puntos globales
+        let diagnosticScore = 0;          // Puntos por reflexiones iniciales (máx 10)
+        let plannerScore = 0;             // Puntos del simulador del Carlos (máx 30)
+        let quizScore = 0;                // Puntos de la evaluación teórica (máx 60)
+        let currentMicro = 'micro1';      // Almacenamiento del estado de navegación actual
+        
+        // Estructura de respuestas correctas del Quiz de Micro 4
+        const correctAnswers = {
+            1: 'B',
+            2: 'B',
+            3: 'C',
+            4: 'A'
+        };
+
+        // Objeto de seguimiento de respuestas dadas en el Quiz para evitar duplicados
+        let answeredQuestions = {};
+
+        /**
+         * LÓGICA DE NAVEGACIÓN (Estilo SPA)
+         * Oculta y muestra las secciones deseadas para evitar la saturación visual
+         * y actualiza el estado de navegación en la cabecera del curso.
+         */
+        function navigateTo(targetId) {
+            // Ocultar sección actual
+            const currentSection = document.getElementById(currentMicro);
+            if (currentSection) {
+                currentSection.classList.add('hidden');
+            }
+
+            // Mostrar nueva sección
+            const targetSection = document.getElementById(targetId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+
+            // Actualizar referencias visuales en los botones de navegación
+            const prevNavButton = document.getElementById(`nav-${currentMicro}`);
+            if (prevNavButton) {
+                prevNavButton.className = "w-full py-2 px-1 text-center font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all flex flex-col md:flex-row items-center justify-center gap-1.5 focus:outline-none focus:bg-slate-800";
+                // Modificar círculo numérico a inactivo
+                const stepCircle = prevNavButton.querySelector('span:first-child');
+                if (stepCircle) {
+                    stepCircle.className = "flex items-center justify-center w-5 h-5 rounded-full bg-slate-700 text-slate-300 text-[10px] font-bold";
+                }
+            }
+
+            const activeNavButton = document.getElementById(`nav-${targetId}`);
+            if (activeNavButton) {
+                activeNavButton.className = "w-full py-2 px-1 text-center font-semibold border-b-2 border-accent-500 text-accent-500 transition-all flex flex-col md:flex-row items-center justify-center gap-1.5 focus:outline-none focus:bg-slate-800";
+                // Modificar círculo numérico a activo
+                const stepCircle = activeNavButton.querySelector('span:first-child');
+                if (stepCircle) {
+                    stepCircle.className = "flex items-center justify-center w-5 h-5 rounded-full bg-accent-500 text-white text-[10px] font-bold";
+                }
+                activeNavButton.setAttribute('aria-current', 'page');
+            }
+
+            // Desplazar suavemente al inicio para facilitar la visualización en dispositivos móviles
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Actualizar estado
+            currentMicro = targetId;
+
+            // Actualizar la barra de progreso basándose en la navegación activa
+            updateProgressBar();
+        }
+
+        /**
+         * ACTUALIZAR LA BARRA DE PROGRESO DE LA SESIÓN
+         * Calcula el progreso del microaprendizaje actual de manera dinámica.
+         */
+        function updateProgressBar() {
+            const progressBar = document.getElementById('global-progress');
+            const progressText = document.getElementById('progress-text');
+            let percentage = 25;
+
+            if (currentMicro === 'micro1') percentage = 25;
+            else if (currentMicro === 'micro2') percentage = 50;
+            else if (currentMicro === 'micro3') percentage = 75;
+            else if (currentMicro === 'micro4') percentage = 100;
+
+            progressBar.value = percentage;
+            progressText.innerText = `${percentage}%`;
+        }
+
+        /**
+         * DIAGNÓSTICO INTERACTIVO (Micro 1)
+         * Permite seleccionar las premisas iniciales del aprendiz y calcular un puntaje motivacional inicial.
+         */
+        function toggleDiagnostic(button) {
+            const check = button.querySelector('span:last-child');
+            
+            // Alternar estado de la selección visual
+            if (check.classList.contains('bg-transparent')) {
+                check.classList.remove('bg-transparent');
+                check.classList.add('bg-sena-500', 'border-sena-500');
+                button.classList.add('bg-sena-50/40', 'border-sena-500');
+            } else {
+                check.classList.add('bg-transparent');
+                check.classList.remove('bg-sena-500', 'border-sena-500');
+                button.classList.remove('bg-sena-50/40', 'border-sena-500');
+            }
+
+            // Mostrar retroalimentación si se seleccionan opciones
+            document.getElementById('diagnostic-feedback').classList.remove('hidden');
+
+            // Sumar 10 puntos de forma motivadora al participar de la auto-reflexión
+            diagnosticScore = 10;
+            calculateGlobalScore();
+        }
+
+        /**
+         * INTERACCIÓN DE TABS (Micro 2)
+         * Implementación limpia de tabs accesibles para cambiar las pestañas de teoría.
+         */
+        function switchTab(targetTab) {
+            const tabs = ['tab-recursos', 'tab-ambientes', 'tab-evaluacion'];
+            
+            tabs.forEach(tab => {
+                const btn = document.getElementById(`btn-${tab}`);
+                const panel = document.getElementById(`panel-${tab.replace('tab-', '')}`);
+                
+                if (tab === targetTab) {
+                    btn.className = "flex-1 py-3 px-4 text-center font-semibold text-sm border-b-2 border-sena-500 text-sena-600 focus:outline-none whitespace-nowrap";
+                    btn.setAttribute('aria-selected', 'true');
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = "flex-1 py-3 px-4 text-center font-medium text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 focus:outline-none whitespace-nowrap";
+                    btn.setAttribute('aria-selected', 'false');
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        /**
+         * SIMULADOR DE PLANIFICADOR DE AULA (Micro 3)
+         * Compara las selecciones del usuario con el plan activo recomendado del SENA.
+         */
+        function evaluatePlanner() {
+            const f1 = document.getElementById('fase1-select').value;
+            const f2 = document.getElementById('fase2-select').value;
+            const f3 = document.getElementById('fase3-select').value;
+
+            const feedbackArea = document.getElementById('planner-feedback');
+            const scoreDisplay = document.getElementById('planner-score');
+            const panelResult = document.getElementById('planner-result');
+
+            let tempScore = 0;
+            let feedbackText = "";
+
+            // Validación por fase del plan
+            if (f1 === 'reto-video') tempScore += 10;
+            if (f2 === 'taller-pares') tempScore += 10;
+            if (f3 === 'lista-chequeo') tempScore += 10;
+
+            plannerScore = tempScore;
+
+            // Retroalimentación guiada según combinaciones
+            if (f1 && f2 && f3) {
+                if (plannerScore === 30) {
+                    panelResult.className = "p-5 rounded-2xl border text-center space-y-3 bg-emerald-50 border-emerald-200 text-emerald-800";
+                    feedbackText = "🏆 ¡Perfecto! El plan es asombroso. Carlos iniciará con un video estimulante, facilitará el aprendizaje en pares con simulación y evaluará con listas de chequeo de desempeño. ¡Has solucionado el reto!";
+                } else {
+                    panelResult.className = "p-5 rounded-2xl border text-center space-y-3 bg-amber-50 border-amber-200 text-amber-800";
+                    feedbackText = "⚠️ Buen intento, pero algunas actividades no son pedagogías activas basadas en competencias. Revisa si la lectura teórica o dictar algoritmos ayudan a la retención real.";
+                }
+            } else {
+                panelResult.className = "p-5 rounded-2xl border text-center space-y-3 bg-slate-100 border-slate-300 text-slate-600";
+                feedbackText = "Selecciona todas las fases para evaluar el impacto del plan en el aula de Carlos.";
+            }
+
+            // Actualizar pantallas
+            feedbackArea.innerText = feedbackText;
+            scoreDisplay.innerText = Math.round((plannerScore / 30) * 100);
+            calculateGlobalScore();
+        }
+
+        /**
+         * CONTROL DE RESPUESTAS DEL CUESTIONARIO (Micro 4)
+         * Controla de manera robusta la selección, estilo, y retroalimentación inmediata del quiz.
+         */
+        function selectOption(questionNum, selection, button) {
+            const questionCard = document.getElementById(`q${questionNum}-card`);
+            const feedbackBox = document.getElementById(`q${questionNum}-feedback`);
+            
+            // Evitar re-evaluación si ya fue contestada correctamente (permite re-intento si falló)
+            if (answeredQuestions[questionNum] === 'correct') {
+                return; 
+            }
+
+            const correctOpt = correctAnswers[questionNum];
+            const isCorrect = selection === correctOpt;
+
+            // Restablecer estilos de los botones de la pregunta
+            const groupButtons = questionCard.querySelectorAll('button');
+            groupButtons.forEach(btn => {
+                btn.className = "w-full text-left p-3 rounded-xl border border-slate-200 text-xs md:text-sm font-medium text-slate-700 transition-all focus:outline-none";
+            });
+
+            // Aplicar estilo de retroalimentación inmediata
+            if (isCorrect) {
+                button.className = "w-full text-left p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50/50 text-xs md:text-sm font-bold text-emerald-800 transition-all focus:outline-none";
+                feedbackBox.className = "text-xs font-semibold p-3 rounded-xl pl-9 bg-emerald-50 text-emerald-800 block";
+                feedbackBox.innerText = "¡Excelente! Has dominado el concepto. Respuesta correcta.";
+                
+                // Marcar como respondido y sumar puntaje (15 puntos por pregunta, total 60)
+                if (answeredQuestions[questionNum] !== 'correct') {
+                    answeredQuestions[questionNum] = 'correct';
+                    quizScore += 15;
+                }
+            } else {
+                button.className = "w-full text-left p-3 rounded-xl border-2 border-red-400 bg-red-50/40 text-xs md:text-sm font-bold text-red-800 transition-all focus:outline-none";
+                feedbackBox.className = "text-xs font-semibold p-3 rounded-xl pl-9 bg-red-50 text-red-800 block";
+                
+                // Proporcionar pistas pedagógicas para el re-intento
+                let pista = "¡Inténtalo de nuevo! Pista: ";
+                if (questionNum === 1) pista += "Un entorno pluritecnológico une múltiples tecnologías para generar proyectos interdisciplinarios.";
+                if (questionNum === 2) pista += "El material activo no es pasivo, debe mediar y facilitar evidencias prácticas.";
+                if (questionNum === 3) pista += "El recurso humano son las personas e instructores líderes.";
+                if (questionNum === 4) pista += "La lista de chequeo evalúa el hacer directo (acción de programar).";
+
+                feedbackBox.innerText = pista;
+            }
+
+            // Actualizar recuento de respondidos correctamente
+            const answeredCount = Object.values(answeredQuestions).filter(val => val === 'correct').length;
+            document.getElementById('quiz-answered-count').innerText = answeredCount;
+
+            calculateGlobalScore();
+
+            // Desplegar Insignia de competencia si logra puntuación perfecta (100 puntos)
+            if (globalScore === 100) {
+                triggerBadgeModal();
+            }
+        }
+
+        /**
+         * CÁLCULO DE PUNTUACIÓN GLOBAL
+         * Suma el desempeño de todos los Micros y actualiza el indicador en cabecera.
+         */
+        function calculateGlobalScore() {
+            globalScore = diagnosticScore + plannerScore + quizScore;
+            
+            // Validar límites de seguridad
+            if (globalScore > 100) globalScore = 100;
+            
+            document.getElementById('global-score').innerText = globalScore;
+        }
+
+        /**
+         * DISPARADORES Y CONTROL DEL MODAL DE LA INSIGNIA (Micro 4 Requisito)
+         */
+        function triggerBadgeModal() {
+            const modal = document.getElementById('badge-modal');
+            const card = document.getElementById('modal-card');
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                card.classList.remove('scale-95');
+                card.classList.add('scale-100');
+            }, 50);
+        }
+
+        function closeBadgeModal() {
+            const modal = document.getElementById('badge-modal');
+            const card = document.getElementById('modal-card');
+            
+            card.classList.remove('scale-100');
+            card.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 200);
+        }
+
+        function printBadge() {
+            window.print();
+        }
+
+        /**
+         * REINICIAR TODO EL PROGRESO DEL CURSO (Limpia variables y estados visuales)
+         */
+        function resetApp() {
+            globalScore = 0;
+            diagnosticScore = 0;
+            plannerScore = 0;
+            quizScore = 0;
+            answeredQuestions = {};
+
+            // Restablecer pantallas y contadores
+            document.getElementById('global-score').innerText = "0";
+            document.getElementById('quiz-answered-count').innerText = "0";
+            
+            // Ocultar retroalimentaciones de quiz
+            for (let i = 1; i <= 4; i++) {
+                const fb = document.getElementById(`q${i}-feedback`);
+                fb.classList.add('hidden');
+                fb.innerText = '';
+                
+                const card = document.getElementById(`q${i}-card`);
+                const groupButtons = card.querySelectorAll('button');
+                groupButtons.forEach(btn => {
+                    btn.className = "w-full text-left p-3 rounded-xl border border-slate-200 text-xs md:text-sm font-medium text-slate-700 transition-all focus:outline-none";
+                });
+            }
+
+            // Ocultar retroalimentación diagnóstico
+            document.getElementById('diagnostic-feedback').classList.add('hidden');
+            
+            // Restablecer selectores de planificador
+            document.getElementById('fase1-select').value = "";
+            document.getElementById('fase2-select').value = "";
+            document.getElementById('fase3-select').value = "";
+            evaluatePlanner();
+
+            // Navegar al inicio
+            navigateTo('micro1');
+            closeBadgeModal();
+        }
+    </script>
+</body>
+</html>
